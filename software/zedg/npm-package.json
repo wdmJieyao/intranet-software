@@ -1,0 +1,1 @@
+{"name":"zedg-offline-language-tools","private":true,"dependencies":{"@vue/language-server":"3.3.14","@vue/typescript-plugin":"3.3.14","@vtsls/language-server":"0.3.0","typescript":"6.0.3","vscode-langservers-extracted":"4.10.0","prettier":"3.10.1","yaml-language-server":"1.23.0"}}

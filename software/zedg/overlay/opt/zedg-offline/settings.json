@@ -1,0 +1,192 @@
+{
+  "disable_ai": true,
+  "auto_update": false,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "auto_install_extensions": {
+    "html": false
+  },
+  "auto_update_extensions": {
+    "java": false,
+    "vue": false,
+    "html": false,
+    "xml": false
+  },
+  "suggest_extensions": false,
+  "prettier": {
+    "allowed": false
+  },
+  "git": {
+    "auto_fetch": {
+      "enabled": false
+    }
+  },
+  "node": {
+    "path": "/opt/node/bin/node",
+    "npm_path": "/opt/node/bin/npm"
+  },
+  "terminal": {
+    "shell": {
+      "program": "/bin/bash"
+    }
+  },
+  "lsp": {
+    "jdtls": {
+      "settings": {
+        "java_home": "/opt/jdk25",
+        "jdtls_launcher": "/opt/jdtls/bin/jdtls",
+        "jdk_auto_download": false,
+        "check_updates": "never",
+        "lombok_support": false,
+        "lombok_jar": "/opt/zedg-offline/lib/lombok.jar",
+        "lsp_proxy_path": "/opt/zedg-offline/bin/java-lsp-proxy",
+        "java_debug_jar": "/opt/zedg-offline/lib/java-debug.jar"
+      }
+    },
+    "gradle-language-server": {
+      "settings": {
+        "java_home": "/opt/jdk25",
+        "check_updates": "never",
+        "gradle_bridge_path": "/opt/zedg-offline/bin/gradle-lsp-bridge"
+      }
+    },
+    "vue-language-server": {
+      "binary": {
+        "path": "/opt/node/bin/node",
+        "arguments": [
+          "/opt/zedg-offline/npm/node_modules/@vue/language-server/bin/vue-language-server.js",
+          "--stdio"
+        ]
+      }
+    },
+    "vtsls": {
+      "binary": {
+        "path": "/opt/node/bin/node",
+        "arguments": [
+          "/opt/zedg-offline/npm/node_modules/@vtsls/language-server/bin/vtsls.js",
+          "--stdio"
+        ]
+      }
+    },
+    "vscode-html-language-server": {
+      "binary": {
+        "path": "/opt/node/bin/node",
+        "arguments": [
+          "/opt/zedg-offline/npm/node_modules/vscode-langservers-extracted/bin/vscode-html-language-server",
+          "--stdio"
+        ]
+      }
+    },
+    "vscode-css-language-server": {
+      "binary": {
+        "path": "/opt/node/bin/node",
+        "arguments": [
+          "/opt/zedg-offline/npm/node_modules/vscode-langservers-extracted/bin/vscode-css-language-server",
+          "--stdio"
+        ]
+      }
+    },
+    "vscode-json-language-server": {
+      "binary": {
+        "path": "/opt/node/bin/node",
+        "arguments": [
+          "/opt/zedg-offline/npm/node_modules/vscode-langservers-extracted/bin/vscode-json-language-server",
+          "--stdio"
+        ]
+      }
+    },
+    "yaml-language-server": {
+      "binary": {
+        "path": "/opt/node/bin/node",
+        "arguments": [
+          "/opt/zedg-offline/npm/node_modules/yaml-language-server/bin/yaml-language-server",
+          "--stdio"
+        ]
+      },
+      "settings": {
+        "yaml": {
+          "schemaStore": {
+            "enable": false
+          }
+        }
+      }
+    },
+    "lemminx": {
+      "binary": {
+        "path": "/opt/zedg-offline/bin/lemminx"
+      },
+      "settings": {
+        "xml": {
+          "downloadExternalResources": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  },
+  "languages": {
+    "Vue.js": {
+      "formatter": {
+        "external": {
+          "command": "/opt/node/bin/node",
+          "arguments": [
+            "/opt/zedg-offline/npm/node_modules/prettier/bin/prettier.cjs",
+            "--stdin-filepath",
+            "{buffer_path}"
+          ]
+        }
+      },
+      "language_servers": [
+        "vue-language-server",
+        "vtsls"
+      ]
+    },
+    "JavaScript": {
+      "language_servers": [
+        "vtsls"
+      ]
+    },
+    "TypeScript": {
+      "language_servers": [
+        "vtsls"
+      ]
+    },
+    "TSX": {
+      "language_servers": [
+        "vtsls"
+      ]
+    },
+    "HTML": {
+      "language_servers": [
+        "vscode-html-language-server"
+      ]
+    },
+    "CSS": {
+      "language_servers": [
+        "vscode-css-language-server"
+      ]
+    },
+    "JSON": {
+      "language_servers": [
+        "vscode-json-language-server"
+      ]
+    },
+    "JSONC": {
+      "language_servers": [
+        "vscode-json-language-server"
+      ]
+    },
+    "YAML": {
+      "language_servers": [
+        "yaml-language-server"
+      ]
+    },
+    "XML": {
+      "language_servers": [
+        "lemminx"
+      ]
+    }
+  }
+}
