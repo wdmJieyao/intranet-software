@@ -4,9 +4,9 @@
 
 ## 下载
 
-- [x86_64 离线包（610 MiB）](https://github.com/wdmJieyao/openidea-kylin-offline/releases/download/v0.1.50-kylin.1/OpenIDEA-0.1.50-KylinV10-x86_64.tar.gz)
-- [SHA-256 校验文件](https://github.com/wdmJieyao/openidea-kylin-offline/releases/download/v0.1.50-kylin.1/OpenIDEA-0.1.50-KylinV10-x86_64.tar.gz.sha256)
-- [发布说明](https://github.com/wdmJieyao/openidea-kylin-offline/releases/tag/v0.1.50-kylin.1)
+- [x86_64 离线包（609 MiB）](https://github.com/wdmJieyao/intranet-software/releases/download/openidea-v0.1.50-kylin.1/OpenIDEA-0.1.50-KylinV10-x86_64.tar.gz)
+- [SHA-256 校验文件](https://github.com/wdmJieyao/intranet-software/releases/download/openidea-v0.1.50-kylin.1/OpenIDEA-0.1.50-KylinV10-x86_64.tar.gz.sha256)
+- [发布说明](https://github.com/wdmJieyao/intranet-software/releases/tag/openidea-v0.1.50-kylin.1)
 
 ## 启动
 

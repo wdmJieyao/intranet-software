@@ -4,7 +4,7 @@
 
 ## 下载及启动
 
-1. 在 [GitHub Release](https://github.com/wdmJieyao/zedg-kylin-offline/releases/tag/v1.30.2-kylin.1) 下载 `zedg-kylin-v10-x86_64-v1.30.2-offline.tar.gz` 和 `SHA256SUMS`，放在同一目录。
+1. 在 [GitHub Release](https://github.com/wdmJieyao/intranet-software/releases/tag/zedg-v1.30.2-kylin.1) 下载 `zedg-kylin-v10-x86_64-v1.30.2-offline.tar.gz` 和 `SHA256SUMS`，放在同一目录。
 2. 在麒麟 V10 桌面终端运行以下命令。安装目录应位于本地磁盘，并允许执行文件。
 3. 打开自己的项目目录，确认信任该工作区后，编辑器才会为它运行语言服务器。
 
