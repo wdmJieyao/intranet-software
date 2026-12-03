@@ -15,4 +15,4 @@
 
 ## 上游与许可
 
-离线包保留各组件原有许可证。各软件的源码与许可清单见 [ZedG](software/zedg/THIRD_PARTY.md) 和 [OpenIDEA](software/openidea/SOURCES.md)。
+仓库新增的公共目录和发布文档采用 [MIT 许可证](LICENSE)。各软件目录及离线包中的组件适用各自的许可证。各软件的源码与许可清单见 [ZedG](software/zedg/THIRD_PARTY.md) 和 [OpenIDEA](software/openidea/SOURCES.md)。
