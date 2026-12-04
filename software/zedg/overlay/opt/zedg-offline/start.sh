@@ -5,14 +5,30 @@ profile=${ZEDG_OFFLINE_PROFILE:?}
 stock=/opt/zedg-offline
 install -d "$profile/config" "$profile/extensions/installed" "$profile/extensions/work/java"
 if [ ! -e "$profile/config/settings.json" ]; then
-    python3 - "$stock/settings.json" "$profile" <<'PYTHON'
+    python3 - "$stock/settings.json" "$profile" "${ZEDG_OFFLINE_BUILD_SYSTEM:-auto}" <<'PYTHON'
 import json
 from pathlib import Path
 import sys
 
-template, profile = map(Path, sys.argv[1:])
+template, profile = map(Path, sys.argv[1:3])
+mode = sys.argv[3]
 settings = json.loads(template.read_text())
-settings["lsp"]["jdtls"]["settings"]["data_directory"] = str(profile / "java-workspaces")
+jdtls = settings["lsp"]["jdtls"]
+jdtls["settings"]["data_directory"] = str(profile / "java-workspaces")
+if mode in ("maven", "gradle"):
+    imports = {
+        "maven": {"enabled": mode == "maven"},
+        "gradle": {"enabled": mode == "gradle"},
+    }
+    if mode == "gradle":
+        imports["gradle"].update(
+            home="/opt/gradle",
+            wrapper={"enabled": False},
+            java={"home": "/opt/jdk25"},
+        )
+    java = {"import": imports}
+    jdtls["settings"]["java"] = java
+    jdtls["initialization_options"] = {"settings": {"java": java}}
 try:
     with (profile / "config/settings.json").open("x") as output:
         json.dump(settings, output, ensure_ascii=False, indent=2)

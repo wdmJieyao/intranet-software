@@ -9,10 +9,13 @@
 | Eclipse JDT LS | 1.63.0，EPL-2.0。[源码](https://github.com/eclipse-jdtls/eclipse.jdt.ls/tree/v1.63.0) |
 | Temurin JDK | 25.0.5.1+2，GPL-2.0 with Classpath Exception。[发布](https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2) · [OpenJDK 对应源码](https://github.com/adoptium/jdk25u) |
 | Java Debug Adapter | 0.53.2，使用 [Zed fork 发布及源码](https://github.com/zed-industries/java-debug/releases/tag/0.53.2)。 |
+| Gradle | 9.9.3，Apache-2.0。`runtime/opt/gradle-9.9.3/` 保留发行包的 LICENSE 和 NOTICE。[源码](https://github.com/gradle/gradle/tree/v9.9.3) · [二进制校验值](https://services.gradle.org/distributions/gradle-9.9.3-bin.zip.sha256) |
 | Gradle 语言服务器 | 从 vscode-gradle 3.18.0 发行中提取语言服务组件。[源码](https://github.com/microsoft/vscode-gradle/tree/3.18.0) |
 | Maven / Lombok | [Maven 3.9.16 源码](https://github.com/apache/maven/tree/maven-3.9.16) · [Lombok 1.18.48 源码](https://github.com/projectlombok/lombok/tree/v1.18.48) |
+| Spring Boot 配置元数据 | 从 Spring Boot 4.2.0 的 Maven Central 发行制成 YAML schema，Apache-2.0。生成脚本在 `tools/spring-schema.py`，输入摘要在 `upstream-sha256.txt`。[源码](https://github.com/spring-projects/spring-boot/tree/v4.2.0) |
 | Vue / HTML / XML 扩展 | [Vue v0.4.1](https://github.com/zed-extensions/vue/tree/v0.4.1) · [Zed HTML 扩展](https://github.com/zed-industries/zed/tree/v1.30.2/extensions/html) · [XML 扩展](https://github.com/sweetppro/zed-xml) |
-| LemMinX | Red Hat vscode-xml 0.29.3 附带的 Linux x86_64 原生版。[发行](https://github.com/redhat-developer/vscode-xml/releases/tag/0.29.3) · [LemMinX 源码](https://github.com/eclipse-lemminx/lemminx) |
+| LemMinX 与 Maven 扩展 | 默认使用 LemMinX 0.31.2 和 lemminx-maven 0.12.1-SNAPSHOT，EPL-2.0，保留 JAR 的许可及归属信息。[分发和构建来源](https://github.com/weirdo-adam/zed-maven/releases/tag/server-0.31.2-20260920071245) · [LemMinX 源码](https://github.com/eclipse-lemminx/lemminx) · [Maven 扩展源码](https://github.com/eclipse-lemminx/lemminx-maven) |
+| LemMinX 原生版 | Red Hat vscode-xml 0.29.3 附带的 Linux x86_64 版本。[发行](https://github.com/redhat-developer/vscode-xml/releases/tag/0.29.3) |
 | Node.js / npm 语言服务 | [Node 24.23.0 源码](https://github.com/nodejs/node/tree/v24.23.0)。`npm-package-lock.json` 锁定语言服务的 npm 包及其依赖，包内保留各 npm 组件原有的许可证。 |
 
 该仓库新增的启动和打包脚本使用 MIT 许可证。第三方文件适用各自的许可证。

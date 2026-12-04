@@ -1,6 +1,79 @@
 [
-  {"label": "SVN · 状态", "command": "svn", "args": ["status"], "cwd": "$ZED_WORKTREE_ROOT"},
-  {"label": "SVN · 差异", "command": "svn", "args": ["diff"], "cwd": "$ZED_WORKTREE_ROOT"},
-  {"label": "SVN · 日志", "command": "svn", "args": ["log", "-r", "HEAD:1", "-l", "15"], "cwd": "$ZED_WORKTREE_ROOT"},
-  {"label": "SVN · 更新", "command": "svn", "args": ["update"], "cwd": "$ZED_WORKTREE_ROOT"}
+  {
+    "label": "SVN · 状态",
+    "command": "svn",
+    "args": [
+      "status"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "SVN · 差异",
+    "command": "svn",
+    "args": [
+      "diff"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "SVN · 日志",
+    "command": "svn",
+    "args": [
+      "log",
+      "-r",
+      "HEAD:1",
+      "-l",
+      "15"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "SVN · 更新",
+    "command": "svn",
+    "args": [
+      "update"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Spring Boot · 启动（Maven）",
+    "command": "/opt/zedg-offline/build-bin/boot-run",
+    "args": [
+      "maven"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Spring Boot · 启动（Gradle）",
+    "command": "/opt/zedg-offline/build-bin/boot-run",
+    "args": [
+      "gradle"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Maven · 测试",
+    "command": "/opt/zedg-offline/build-bin/mvn",
+    "args": [
+      "test"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Maven · 依赖树",
+    "command": "/opt/zedg-offline/build-bin/mvn",
+    "args": [
+      "dependency:tree"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "Gradle · 离线测试",
+    "command": "/opt/zedg-offline/build-bin/gradle",
+    "args": [
+      "--offline",
+      "test"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
 ]

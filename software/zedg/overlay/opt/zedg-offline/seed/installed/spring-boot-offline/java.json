@@ -1,0 +1,48 @@
+{
+  "Spring Boot application": {
+    "prefix": "springapp",
+    "body": [
+      "import org.springframework.boot.SpringApplication;",
+      "import org.springframework.boot.autoconfigure.SpringBootApplication;",
+      "",
+      "@SpringBootApplication",
+      "public class ${1:Application} {",
+      "    public static void main(String[] args) {",
+      "        SpringApplication.run(${1:Application}.class, args);",
+      "    }",
+      "}"
+    ]
+  },
+  "Spring REST controller": {
+    "prefix": "springrest",
+    "body": [
+      "import org.springframework.web.bind.annotation.GetMapping;",
+      "import org.springframework.web.bind.annotation.RequestMapping;",
+      "import org.springframework.web.bind.annotation.RestController;",
+      "",
+      "@RestController",
+      "@RequestMapping(\"/${1:api}\")",
+      "public class ${2:ExampleController} {",
+      "    @GetMapping",
+      "    public String ${3:get}() {",
+      "        return \"${4:ok}\";",
+      "    }",
+      "}"
+    ]
+  },
+  "Spring Boot integration test": {
+    "prefix": "springtest",
+    "body": [
+      "import org.junit.jupiter.api.Test;",
+      "import org.springframework.boot.test.context.SpringBootTest;",
+      "",
+      "@SpringBootTest",
+      "class ${1:ApplicationTests} {",
+      "    @Test",
+      "    void ${2:contextLoads}() {",
+      "        $0",
+      "    }",
+      "}"
+    ]
+  }
+}

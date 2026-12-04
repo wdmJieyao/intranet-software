@@ -6,13 +6,15 @@
     "metrics": false
   },
   "auto_install_extensions": {
-    "html": false
+    "html": false,
+    "spring-boot-offline": false
   },
   "auto_update_extensions": {
     "java": false,
     "vue": false,
     "html": false,
-    "xml": false
+    "xml": false,
+    "spring-boot-offline": false
   },
   "suggest_extensions": false,
   "prettier": {
@@ -39,7 +41,7 @@
         "jdtls_launcher": "/opt/jdtls/bin/jdtls",
         "jdk_auto_download": false,
         "check_updates": "never",
-        "lombok_support": false,
+        "lombok_support": true,
         "lombok_jar": "/opt/zedg-offline/lib/lombok.jar",
         "lsp_proxy_path": "/opt/zedg-offline/bin/java-lsp-proxy",
         "java_debug_jar": "/opt/zedg-offline/lib/java-debug.jar"
@@ -109,18 +111,31 @@
         "yaml": {
           "schemaStore": {
             "enable": false
+          },
+          "schemas": {
+            "file:///opt/zedg-offline/spring-boot.schema.json": [
+              "**/application.yml",
+              "**/application.yaml",
+              "**/application-*.yml",
+              "**/application-*.yaml"
+            ]
           }
         }
       }
     },
     "lemminx": {
       "binary": {
-        "path": "/opt/zedg-offline/bin/lemminx"
+        "path": "/opt/zedg-offline/build-bin/lemminx-maven"
       },
       "settings": {
         "xml": {
           "downloadExternalResources": {
             "enabled": false
+          },
+          "maven": {
+            "central": {
+              "skip": true
+            }
           }
         }
       }

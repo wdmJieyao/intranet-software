@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+lib=/opt/zedg-offline/lemminx-maven
+exec /opt/jdk25/bin/java -Xmx512m -cp "$lib/lemminx-uber.jar:$lib/maven-ext/*" org.eclipse.lemminx.XMLServerLauncher "$@"
