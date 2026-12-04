@@ -14,8 +14,21 @@ umask 077
 cwd=$(pwd -P)
 
 binds=(-b /dev -b /proc -b /sys -b "$HOME")
+visible_dirs=("$HOME")
 extra_dirs=()
-for path in /home /mnt /media /run/media /data /tmp/.X11-unix /etc/hosts /etc/resolv.conf /etc/localtime /etc/passwd /etc/group; do
+# Surface host project directories to the editor's file picker. Keep guest
+# system paths and the bundled SDKs visible at their original locations.
+for path in /* /opt/* /var/{opt,srv,tmp,www} /run/media; do
+    case "$path" in
+        *:*|/boot|/bin|/sbin|/lib*|/usr|/etc|/dev|/proc|/sys|/root|/run|/tmp|/var|/lost+found|/opt) continue ;;
+        /opt/*) [ ! -e "$runtime$path" ] && [ ! -L "$runtime$path" ] || continue ;;
+    esac
+    if [ -d "$path" ] && [ -x "$path" ]; then
+        binds+=(-b "$path:$path!")
+        visible_dirs+=("$path")
+    fi
+done
+for path in /tmp/.X11-unix /etc/hosts /etc/resolv.conf /etc/localtime /etc/passwd /etc/group; do
     if [ -e "$path" ]; then binds+=(-b "$path"); fi
 done
 if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "$XDG_RUNTIME_DIR" ]; then
@@ -25,17 +38,16 @@ if [ -n "${XAUTHORITY:-}" ] && [ -r "$XAUTHORITY" ]; then
     binds+=(-b "$XAUTHORITY")
 fi
 case "$cwd" in
-    *:*|/|/usr|/usr/*|/bin|/bin/*|/lib*|/opt|/opt/jdk25*|/opt/jdtls*|/opt/node*|/opt/maven*|/opt/gradle*|/opt/zedg-offline*|/etc|/etc/*|/dev|/dev/*|/proc|/proc/*|/sys|/sys/*) cwd=$HOME ;;
+    *:*|/|/usr|/usr/*|/bin|/bin/*|/sbin|/sbin/*|/lib*|/opt|/opt/jdk25*|/opt/jdtls*|/opt/node*|/opt/maven*|/opt/gradle*|/opt/zedg-offline*|/etc|/etc/*|/dev|/dev/*|/proc|/proc/*|/sys|/sys/*) cwd=$HOME ;;
     *) ;;
 esac
 
 bind_dir() {
     local path=$1 existing
     case "$path" in
-        *:*|/|/opt|/opt/jdk25*|/opt/jdtls*|/opt/node*|/opt/maven*|/opt/gradle*|/opt/zedg-offline*|/bin|/bin/*|/usr|/usr/*|/lib*|/etc|/etc/*|/dev|/dev/*|/proc|/proc/*|/sys|/sys/*) fail "无法挂入该目录：$path" ;;
-        "$HOME"|"$HOME"/*|/home|/home/*|/mnt|/mnt/*|/media|/media/*|/run/media|/run/media/*|/data|/data/*) return ;;
+        *:*|/|/opt|/opt/jdk25*|/opt/jdtls*|/opt/node*|/opt/maven*|/opt/gradle*|/opt/zedg-offline*|/bin|/bin/*|/sbin|/sbin/*|/usr|/usr/*|/lib*|/etc|/etc/*|/dev|/dev/*|/proc|/proc/*|/sys|/sys/*) fail "无法挂入该目录：$path" ;;
     esac
-    for existing in "${extra_dirs[@]}"; do
+    for existing in "${visible_dirs[@]}" "${extra_dirs[@]}"; do
         if [[ "$path" == "$existing" || "$path" == "$existing/"* ]]; then return; fi
     done
     binds+=(-b "$path")
@@ -57,7 +69,6 @@ done
 
 # Resolve project arguments on the host before the editor enters PRoot.
 action=${1:-}
-project=
 arguments=()
 if [ "$action" != --shell ]; then
     skip_value=false
@@ -86,23 +97,15 @@ if [ "$action" != --shell ]; then
             directory=$path
             if [ ! -d "$directory" ]; then directory=${path%/*}; fi
             bind_dir "$directory"
-            if [ -z "$project" ] && [ -d "$path" ]; then project=$path; fi
             argument=$path$position
         fi
         arguments+=("$argument")
     done
 fi
-if [ -z "$project" ]; then project=$cwd; fi
-if [ "$mode" = auto ] && [ -f "$project/pom.xml" ]; then mode=maven; fi
-if [ "$mode" = auto ] && {
-    [ -f "$project/settings.gradle" ] || [ -f "$project/settings.gradle.kts" ] ||
-    [ -f "$project/build.gradle" ] || [ -f "$project/build.gradle.kts" ];
-}; then mode=gradle; fi
-if [ "$mode" = auto ]; then mode=maven; fi
 if [ "$cwd" = "$bundle" ]; then cwd=$HOME; fi
 bind_dir "$cwd"
 
-profile=${XDG_DATA_HOME:-$HOME/.local/share}/zedg-kylin-offline-v2/$mode
+profile=${XDG_DATA_HOME:-$HOME/.local/share}/zedg-kylin-offline-v3/$mode
 if [ "${#extra_dirs[@]}" -gt 0 ]; then
     key=$(printf '%s\0' "${extra_dirs[@]}" | sort -zu | sha256sum)
     profile="$profile/${key:0:16}"

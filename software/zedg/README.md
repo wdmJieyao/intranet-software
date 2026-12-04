@@ -4,23 +4,22 @@
 
 ## 下载及启动
 
-1. 在 [GitHub Release](https://github.com/wdmJieyao/intranet-software/releases/tag/zedg-v1.30.2-kylin.2) 下载 `zedg-kylin-v10-x86_64-v1.30.2-kylin.2-offline.tar.gz` 和 `SHA256SUMS`，放在同一目录。
-2. 在麒麟 V10 桌面终端运行以下命令。安装目录应位于本地磁盘，并允许执行文件。
-3. 打开自己的项目目录，确认信任该工作区后，编辑器才会为它运行语言服务器。
+1. 在 [GitHub Release](https://github.com/wdmJieyao/intranet-software/releases/tag/zedg-v1.30.2-kylin.3) 下载离线包和 `SHA256SUMS`，校验后解压到允许执行文件的本地磁盘。
+2. 启动解压目录里的 `start-zedg.sh`。进入编辑器后，从 **文件 → 打开文件夹** 选择项目根目录，也可以按 **Ctrl+K、Ctrl+O**。
+3. 首次打开时确认信任工作区，再打开 Java 源码。根目录有 `pom.xml` 时按 Maven 导入，只有 Gradle 构建文件时按 Gradle 导入。
+
+使用桌面终端校验和解压时，可以运行以下命令。
 
 ```bash
 sha256sum -c --ignore-missing SHA256SUMS
-tar --no-same-owner -xzf zedg-kylin-v10-x86_64-v1.30.2-kylin.2-offline.tar.gz
+tar --no-same-owner -xzf zedg-kylin-v10-x86_64-v1.30.2-kylin.3-offline.tar.gz
 cd zedg-kylin-v10-x86_64
-./start-zedg.sh --check "$HOME/projects/my-project"
-./start-zedg.sh --maven "$HOME/projects/my-project"
-# Gradle 项目
-# ./start-zedg.sh --gradle "$HOME/projects/my-gradle-project"
+./start-zedg.sh
 ```
 
-启动器会解析传入的项目路径并将家目录外的项目挂入运行环境。打开编辑器后还要访问其他外部目录时，可以从终端用 `./start-zedg.sh --bind /实际目录 /实际目录/项目` 启动。默认使用 Maven 模式。项目根目录只有 Gradle 构建文件时自动使用 Gradle，两种文件都有时优先使用 Maven。
+编辑器使用内置文件选择器。启动时会挂载家目录、`/mnt`、`/media`、`/run/media`、`/data`、`/srv`、`/var/tmp` 等目录，以及 `/opt` 下与内置工具路径无冲突的目录。如果项目放在系统目录下的其他位置，可用 `./start-zedg.sh --bind /实际目录` 补挂该目录。
 
-新版默认配置在 `~/.local/share/zedg-kylin-offline-v2/`，按导入模式和额外挂载的目录建立配置，首次打开项目时需重新确认信任。需要保留个人键位和主题时，可将旧配置中的相应设置合并到新版配置。可用 `ZEDG_OFFLINE_PROFILE` 指定配置目录的绝对路径。PRoot 内的应用和任务具有当前账号的访问权限。
+新版默认配置在 `~/.local/share/zedg-kylin-offline-v3/auto/`，首次打开项目时需确认信任工作区。可将旧配置中的个人键位和主题合并到新版配置。PRoot 内的应用和任务具有当前账号的访问权限。
 
 ## 内置能力
 
@@ -43,7 +42,7 @@ Gradle 模式下，JDT LS 使用内置 `/opt/gradle` 导入，默认关闭 Wrapp
 - 需要 **x86_64 Linux 和 X11**。麒麟桌面使用 Wayland 时需有 XWayland 和 `DISPLAY`。包内用 Mesa 的 llvmpipe 软件 Vulkan，渲染由 CPU 承担。
 - 启动依赖当前用户可以跟踪自己启动的子进程（ptrace）。若 `--check` 就提示 `ptrace: Operation not permitted`，请让公司 IT 检查该限制，或改用公司批准的容器或编辑器。
 - 界面能打开但没有补全时，先确认工作区已信任。日志位于配置目录下的 `logs/Zed.log`。Maven、Gradle 或 npm 私有依赖缺失时，语言服务可能只能解析项目内文件。
-- 已在 glibc 2.28 的 Debian 10 用户态验证启动。新版在断网 X11 环境用公开 Spring Petclinic 验证 Maven 项目的 F12 定义跳转，用 Gradle 样例验证离线编译和 Shift+F12 实现跳转。麒麟 V10 实机的内核、安全策略、X11 和输入法行为需要在目标机验证。
+- 已在 glibc 2.28 的 Debian 10 用户态验证启动。在断网 X11 环境启动空窗口，从编辑器内打开公开 Spring Petclinic 和 Gradle 样例，验证了 Maven 的 F12 定义跳转和 Gradle 的 Shift+F12 实现跳转。麒麟 V10 实机的内核、安全策略、X11 和输入法行为需要在目标机验证。
 
 ## Java 跨模块跳转
 
@@ -56,7 +55,6 @@ Gradle 模式下，JDT LS 使用内置 `/opt/gradle` 导入，默认关闭 Wrapp
 ```bash
 PROJECT="/实际路径/公司项目"
 ./start-zedg.sh --check "$PROJECT"
-./start-zedg.sh --maven "$PROJECT"
 ```
 
 JDT LS 就绪后，跨模块导航还依赖 Maven 或 Gradle 成功导入项目。断网测试中，Maven 缓存为空会导致 JDT LS 无法解析 `maven-resources-plugin` 等构建插件。此时语言服务器可以显示就绪，定义、实现和引用仍可能为空。用项目要求的 JDK 和公司现有的构建命令，先在项目根目录验证构建能解析父 POM、插件和依赖。完全断网时可以用 `mvn -o -DskipTests compile` 检查已有缓存。命令报缺包时，需要先从公司允许的内网 Maven 源补齐依赖和插件。
@@ -90,7 +88,19 @@ JDT LS 就绪后，跨模块导航还依赖 Maven 或 Gradle 成功导入项目�
 
 设置后重启 JDT LS。完全断网且缓存已齐全时，可在上面两处 `java` 对象中加上 `"import": {"maven": {"offline": {"enabled": true}}}`。如果还需要访问内网 Maven 镜像，请保持 Maven 在线模式。
 
-如果根目录同时存在两种构建配置，可用 `--maven` 或 `--gradle` 指定正确的导入模式。Maven 模式中，若日志出现 Gradle 版本查询失败，可查看 JDT LS 工作区日志确认 Maven 导入结果。成功导入后，可以用 F12 验证定义跳转。
+如果根目录同时存在两种构建配置，但该项目实际使用 Gradle，可在它的 `.zed/settings.json` 中合并以下配置，重新打开项目即可。Maven 模式中，若日志出现 Gradle 版本列表查询失败，可查看 JDT LS 工作区日志确认 Maven 导入结果。
+
+```json
+{
+  "lsp": {
+    "jdtls": {
+      "settings": {
+        "zedg_offline_build_system": "gradle"
+      }
+    }
+  }
+}
+```
 
 如果仍然无法跳转，先看配置目录中 `logs/Zed.log` 的 JDT LS 启动记录，再看 `java-workspaces/` 下对应工作区的 `.metadata/.log`。优先检查 `Non-resolvable parent POM`、`Could not calculate build plan`、`PKIX` 或编译版本报错。
 

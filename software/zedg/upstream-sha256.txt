@@ -29,3 +29,4 @@ a22aaa843d467b7f8567c11c22b806b1fae52400d4ab4598cf423fceaebdb84a  spring-boot-hi
 ed43f79debac1dab730c1a7488d3ef65adf251a2f98fc8c78494222d1966eb1b  spring-boot-tomcat.jar
 38f2cfe620bc71a7bccc830427cb49d1e668503702f84c7aa29a3bc21bf3b1bf  spring-boot-web-server.jar
 8c74737b2d6cc9fd3f7c8d0f7677fdef8e7b18ba484de571f867720e09f30661  spring-boot.jar
+2043da0903e598546045a56397177084e945f83b98307d66cdb521b33503d5c1  zed-java-v6.8.30-source.tar.gz

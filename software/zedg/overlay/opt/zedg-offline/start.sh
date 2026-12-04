@@ -15,20 +15,7 @@ mode = sys.argv[3]
 settings = json.loads(template.read_text())
 jdtls = settings["lsp"]["jdtls"]
 jdtls["settings"]["data_directory"] = str(profile / "java-workspaces")
-if mode in ("maven", "gradle"):
-    imports = {
-        "maven": {"enabled": mode == "maven"},
-        "gradle": {"enabled": mode == "gradle"},
-    }
-    if mode == "gradle":
-        imports["gradle"].update(
-            home="/opt/gradle",
-            wrapper={"enabled": False},
-            java={"home": "/opt/jdk25"},
-        )
-    java = {"import": imports}
-    jdtls["settings"]["java"] = java
-    jdtls["initialization_options"] = {"settings": {"java": java}}
+jdtls["settings"]["zedg_offline_build_system"] = mode
 try:
     with (profile / "config/settings.json").open("x") as output:
         json.dump(settings, output, ensure_ascii=False, indent=2)

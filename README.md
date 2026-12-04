@@ -4,7 +4,7 @@
 
 | 软件 | 当前版本 | 适用场景 | 下载与文档 |
 | --- | --- | --- | --- |
-| ZedG | v1.30.2-kylin.2 | 麒麟 V10 x86_64，Java、Spring Boot、Vue 3、Git 和 SVN。内置 Maven 和 Gradle。已验证 glibc 2.28 用户态。 | [离线包（975 MiB）](https://github.com/wdmJieyao/intranet-software/releases/download/zedg-v1.30.2-kylin.2/zedg-kylin-v10-x86_64-v1.30.2-kylin.2-offline.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/zedg-v1.30.2-kylin.2/SHA256SUMS) · [发布页](https://github.com/wdmJieyao/intranet-software/releases/tag/zedg-v1.30.2-kylin.2) · [使用说明](software/zedg/) |
+| ZedG | v1.30.2-kylin.3 | 麒麟 V10 x86_64，Java、Spring Boot、Vue 3、Git 和 SVN。可从编辑器打开项目并自动识别 Maven 或 Gradle。 | [离线包（975 MiB）](https://github.com/wdmJieyao/intranet-software/releases/download/zedg-v1.30.2-kylin.3/zedg-kylin-v10-x86_64-v1.30.2-kylin.3-offline.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/zedg-v1.30.2-kylin.3/SHA256SUMS) · [发布页](https://github.com/wdmJieyao/intranet-software/releases/tag/zedg-v1.30.2-kylin.3) · [使用说明](software/zedg/) |
 | OpenIDEA | v0.1.50-kylin.1 | 麒麟 V10 x86_64，Java 开发。已验证 Linux 5.4 和 glibc 2.31。 | [离线包（609 MiB）](https://github.com/wdmJieyao/intranet-software/releases/download/openidea-v0.1.50-kylin.1/OpenIDEA-0.1.50-KylinV10-x86_64.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/openidea-v0.1.50-kylin.1/OpenIDEA-0.1.50-KylinV10-x86_64.tar.gz.sha256) · [发布页](https://github.com/wdmJieyao/intranet-software/releases/tag/openidea-v0.1.50-kylin.1) · [使用说明](software/openidea/使用说明.md) |
 
 两个版本均在断网的 Linux 环境中验证过，目标麒麟实机仍需按各自说明检查。项目所需的内网依赖、证书和仓库访问使用公司的现有配置。

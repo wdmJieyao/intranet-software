@@ -1,0 +1,93 @@
+--- a/src/jdtls_server.rs
++++ b/src/jdtls_server.rs
+@@ -21,6 +21,49 @@
+     util::{path_to_file_uri, path_to_string},
+ };
+
++fn apply_offline_import_defaults(settings: &mut Value, mode: &str, worktree: &Worktree) {
++    let mode = if mode != "auto" {
++        mode
++    } else if worktree.read_text_file("pom.xml").is_ok() {
++        "maven"
++    } else if ["settings.gradle", "settings.gradle.kts", "build.gradle", "build.gradle.kts"]
++        .iter()
++        .any(|path| worktree.read_text_file(path).is_ok())
++    {
++        "gradle"
++    } else {
++        "auto"
++    };
++    let mut defaults = json!({
++        "java": {
++            "import": {
++                "gradle": {
++                    "home": "/opt/gradle",
++                    "wrapper": {"enabled": false},
++                    "java": {"home": "/opt/jdk25"},
++                },
++            },
++        },
++    });
++    if matches!(mode, "maven" | "gradle") {
++        defaults["java"]["import"]["maven"]["enabled"] = json!(mode == "maven");
++        defaults["java"]["import"]["gradle"]["enabled"] = json!(mode == "gradle");
++    }
++    fill_missing(settings, &defaults);
++}
++
++fn fill_missing(settings: &mut Value, defaults: &Value) {
++    if let (Some(settings), Some(defaults)) = (settings.as_object_mut(), defaults.as_object()) {
++        for (key, value) in defaults {
++            if let Some(existing) = settings.get_mut(key) {
++                fill_missing(existing, value);
++            } else {
++                settings.insert(key.clone(), value.clone());
++            }
++        }
++    }
++}
++
+ pub struct JdtlsServer {
+     pub jdtls: Jdtls,
+     pub lombok: Lombok,
+@@ -142,14 +185,22 @@
+         language_server_id: &LanguageServerId,
+         worktree: &Worktree,
+     ) -> zed::Result<Option<Value>> {
+-        let mut options = LspSettings::for_worktree(language_server_id.as_ref(), worktree)
+-            .map(|lsp_settings| lsp_settings.initialization_options)
+-            .map_err(|err| format!("Failed to get LSP settings for worktree: {err}"))?
+-            .unwrap_or_else(|| json!({}));
++        let lsp_settings = LspSettings::for_worktree(language_server_id.as_ref(), worktree)
++            .map_err(|err| format!("Failed to get LSP settings for worktree: {err}"))?;
++        let mut options = lsp_settings.initialization_options.unwrap_or_else(|| json!({}));
+
+         let options_obj = options
+             .as_object_mut()
+             .ok_or_else(|| "initialization_options is not a JSON object".to_string())?;
++        if let Some(config) = lsp_settings.settings.as_ref()
++            && let Some(mode) = config["zedg_offline_build_system"].as_str()
++        {
++            let initial = options_obj.entry("settings").or_insert(json!({}));
++            if let Some(java) = config.get("java") {
++                fill_missing(initial, &json!({"java": java}));
++            }
++            apply_offline_import_defaults(initial, mode, worktree);
++        }
+         if !options_obj.contains_key("workspaceFolders") {
+             let uri = path_to_file_uri(&worktree.root_path());
+             options_obj.insert("workspaceFolders".to_string(), json!([uri]));
+@@ -186,9 +237,12 @@
+         language_server_id: &LanguageServerId,
+         worktree: &Worktree,
+     ) -> zed::Result<Option<Value>> {
+-        if let Ok(Some(settings)) = LspSettings::for_worktree(language_server_id.as_ref(), worktree)
++        if let Ok(Some(mut settings)) = LspSettings::for_worktree(language_server_id.as_ref(), worktree)
+             .map(|lsp_settings| lsp_settings.settings)
+         {
++            if let Some(mode) = settings["zedg_offline_build_system"].as_str().map(str::to_owned) {
++                apply_offline_import_defaults(&mut settings, &mode, worktree);
++            }
+             Ok(Some(settings))
+         } else {
+             self.initialization_options(language_server_id, worktree)
