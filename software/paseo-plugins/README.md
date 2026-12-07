@@ -2,19 +2,25 @@
 
 此包收录 2026 年 12 月 7 日从 Paseo 插件市场核对过的 10 个版本，包含插件文件和固定版本的运行依赖。已在 Linux x86_64、Paseo 0.19.1 和 Node.js 24 下验证。安装过程可断网完成。
 
-[下载离线包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-v0.19.1-offline.1/paseo-plugins-v0.19.1-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-v0.19.1-offline.1/SHA256SUMS) · [发布页和源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.1)
+[下载离线包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-v0.19.1-offline.2/paseo-plugins-v0.19.1-offline.2.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-v0.19.1-offline.2/SHA256SUMS) · [发布页和源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.2)
 
-## 安装
+## 从 Paseo 设置手动导入
+
+将新包解压到目标 Paseo daemon 主机上的一个新目录。在该主机的 **Settings → Plugins** 启用插件，然后在 **Plugin source** 填写 `paseo-plugins-offline/plugins/<插件 ID>` 的绝对路径并安装。比如包解压到 `/opt/offline.2`，Mermaid 的导入路径就是 `/opt/offline.2/paseo-plugins-offline/plugins/mermaid`。
+
+10 个插件的目录都直接包含 `paseo-plugin.json`。如果旧包已有部分插件装成功，可以继续使用，并保留它们原来的解压目录。只从新包补装缺的插件即可。
+
+## 用脚本安装
 
 先在 Paseo 的 **Settings → Plugins** 为目标主机启用插件。将安装包和 `SHA256SUMS` 复制到目标 daemon 主机的同一目录。用启动该 daemon 的用户运行以下命令。
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS &&
-tar -xzf paseo-plugins-v0.19.1-offline.1.tar.gz &&
+tar -xzf paseo-plugins-v0.19.1-offline.2.tar.gz &&
 (cd paseo-plugins-offline && bash install.sh)
 ```
 
-安装单个插件时，在命令后附上插件 ID，例如 `bash install.sh paseo-canvas`。也可在 **Settings → Plugins → Plugin source** 填写解压后对应目录的绝对路径，目录见包内 `plugins.tsv`。
+安装单个插件时，在命令后附上插件 ID，例如 `bash install.sh paseo-canvas`。完整插件目录见包内 `plugins.tsv`。
 
 安装脚本会跳过已占用的插件 ID。如果要继续使用原安装，直接保留它。Paseo 按解压后的目录加载离线插件，请保留目录位置，安装完成后可删除下载的压缩包。此包随附的插件代码适用于全新的配置，已有插件设置和数据由原 daemon 管理。Paseo 本体需事先安装。插件市场、在线素材、远程模型等上游功能仍需各自的网络和配置。
 
