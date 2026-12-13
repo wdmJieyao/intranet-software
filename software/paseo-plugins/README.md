@@ -1,16 +1,45 @@
 # Paseo 插件离线安装包
 
+## 2026 年 12 月 13 日增量更新
+
+上次完整包收录的 10 个插件中有 2 个升级。已装完整包的主机只需下载本次增量包和校验文件；新主机也可以从增量包单独安装这两个插件。如需全部 10 个插件，先装 12 月 7 日完整包，再运行增量包的安装脚本。[下载增量包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.13-offline.1/paseo-plugins-2026.12.13-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.13-offline.1/SHA256SUMS) · [发布页与对应源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.13-offline.1) · [上次 10 插件完整包](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.2)
+
+| 插件 ID | 从完整包升级到 | 主要变化 |
+| --- | --- | --- |
+| `personal-assistants`（Paseo Bots） | 0.3.8 → **0.5.0** | 新增邮箱触发任务和 Obsidian、Notion、飞书文档连接。Bot 专属 MCP 支持自定义认证头和环境变量。[更新说明](https://github.com/zwmmm/paseo-bots-plugin/releases/tag/v0.5.0) |
+| `progress` | 1.20.3 → **1.22.3** | 可下载远端任务的交付文件，排队中的回答可编辑或取消，修复了手机长问题滚动和 ZCode 会话启动。[更新说明](https://github.com/stevecastaneda/paseo-plugins/blob/5c17a450ece647a3674c3c67cf19e88ed68a23bd/progress/README.md#changelog) |
+
+在仅开放本机回环网络的 Linux x86_64、Node.js 24.23.0 环境，已用 Paseo **0.19.1** 和 **0.21.2** 验证设置页导入、脚本新装、从旧包原路径升级和故意触发的回滚。测试读回了原有 Bot 的 ID 与配置，并逐字节核对了通过 Progress 下载的交付文件。
+
+### 在内网安装或升级
+
+使用已启用插件的 Linux x86_64 Paseo 主机。两个插件一起使用时，最低 Paseo 版本为 **0.19.1**。下列脚本需要 Bash、Python 3 和目标守护进程的 `paseo` CLI。插件运行依赖已打入包内。外部应用连接需要单独配置，并能从内网访问服务地址。升级 Progress 前请先送出旧版队列中的回答，遗留的回答需要重新提交。
+
+将增量包和同一发布的 `SHA256SUMS` 放到新的长期保留目录，用运行守护进程的账户执行以下命令。
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS &&
+tar -xzf paseo-plugins-2026.12.13-offline.1.tar.gz &&
+(cd paseo-plugins-delta && bash install.sh)
+```
+
+只装一个插件时可运行 `bash install.sh personal-assistants` 或 `bash install.sh progress`。对从上次离线包按目录安装的插件，脚本会备份原目录，在原路径替换代码并重新加载，保留原插件 ID 和已有配置。升级成功后，备份位于原目录旁的 `.<插件 ID>-paseo-20261213-backup`。加载失败时脚本恢复旧目录并重新加载。脚本会提示使用市场、Git、npm 安装或本地改动的同名插件保留其原更新方式。请保留已注册的插件目录，Paseo 后续将从该路径加载。
+
+手动导入新插件时，在目标主机的 **Settings → Plugins → Install from source** 输入解压后的 **插件目录绝对路径**，例如 `/opt/paseo-updates/paseo-plugins-delta/plugins/personal-assistants`。两个目录均直接包含 `paseo-plugin.json`。已从旧离线包安装的同名插件请使用上述升级脚本。
+
+## 2026 年 12 月 7 日完整包
+
 此包收录 2026 年 12 月 7 日从 Paseo 插件市场核对过的 10 个版本，包含插件文件和固定版本的运行依赖。已在 Linux x86_64、Paseo 0.19.1 和 Node.js 24 下验证。安装过程可断网完成。
 
 [下载离线包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-v0.19.1-offline.2/paseo-plugins-v0.19.1-offline.2.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-v0.19.1-offline.2/SHA256SUMS) · [发布页和源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.2)
 
-## 从 Paseo 设置手动导入
+### 从 Paseo 设置手动导入
 
 将新包解压到目标 Paseo daemon 主机上的一个新目录。在该主机的 **Settings → Plugins** 启用插件，然后在 **Plugin source** 填写 `paseo-plugins-offline/plugins/<插件 ID>` 的绝对路径并安装。比如包解压到 `/opt/offline.2`，Mermaid 的导入路径就是 `/opt/offline.2/paseo-plugins-offline/plugins/mermaid`。
 
 10 个插件的目录都直接包含 `paseo-plugin.json`。如果旧包已有部分插件装成功，可以继续使用，并保留它们原来的解压目录。只从新包补装缺的插件即可。
 
-## 用脚本安装
+### 用脚本安装
 
 先在 Paseo 的 **Settings → Plugins** 为目标主机启用插件。将安装包和 `SHA256SUMS` 复制到目标 daemon 主机的同一目录。用启动该 daemon 的用户运行以下命令。
 
@@ -26,7 +55,7 @@ tar -xzf paseo-plugins-v0.19.1-offline.2.tar.gz &&
 
 文档查看器沿用上游锁定的 `libheif-js 1.23.5`。libheif 已发布后续安全修复，建议只用当前包查看可信来源的 HEIC 文件。[libheif 1.23.7 发布说明](https://github.com/strukturag/libheif/releases/tag/v1.23.7)
 
-## 插件与上游版本
+### 完整包收录的版本
 
 | 插件 ID | 上游版本 | 许可证 |
 | --- | --- | --- |
