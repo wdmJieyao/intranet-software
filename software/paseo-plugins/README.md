@@ -1,5 +1,37 @@
 # Paseo 插件离线安装包
 
+## 2026 年 12 月 25 日增量更新
+
+[下载增量包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.25-offline.1/paseo-plugins-2026.12.25-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.25-offline.1/SHA256SUMS) · [发布页与对应源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.25-offline.1)
+
+以下是 12 月 13 日之后的 Paseo 插件更新。增量包包括 4 个已发布插件的新版，以及本机已安装的 Better Paseo Antigravity 0.18.0。新主机如需上次完整包里的其他插件，先安装 12 月 7 日完整包，再运行本次增量包。[12 月 7 日完整包](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.2) · [12 月 13 日增量包](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.13-offline.1)
+
+| 插件 | 版本 | 主要变化 |
+| --- | --- | --- |
+| Paseo Bots | 0.5.0 → **0.11.3** | 支持跨主机导入 `.bot` 文件，在导入时可以用目标主机的设置或选择当地 Profile；导入的 MCP 和事件任务默认禁用。[上游说明](https://github.com/zwmmm/paseo-bots-plugin/releases/tag/v0.11.3) |
+| Progress | 1.22.3 → **1.23.0** | 新增繁体中文，减少后台面板的轮询。[上游说明](https://www.npmjs.com/package/@stevecastaneda/paseo-progress/v/1.23.0) |
+| 文档查看器 | 0.7.0 → **0.8.1** | 更新 PDF、Word、Parquet、HEIC 和 WebP 组件，修复新工作树首轮把原有文档计为新增的问题。[上游说明](https://github.com/nkwib/paseo-doc-viewer/releases/tag/v0.8.1) |
+| Mermaid | 0.5.3 → **0.6.0** | 全屏图表可拖动平移、滚轮缩放，支持复制图表文字或源码。[上游说明](https://www.npmjs.com/package/paseo-plugin-mermaid/v/0.6.0) |
+| Better Paseo Antigravity | **0.18.0** | 修复会话并发开关和退出处理；运行需要官方 `agy >= 1.5.15` 已安装并登录。[上游说明](https://github.com/robbin/paseo-antigravity/releases/tag/v0.18.0) |
+
+已在 Linux x86_64、Node.js 24.23.0 上完成 Paseo 0.19.1 和 0.22.4 的断网安装和升级验证。五个插件均进入运行状态，升级保留了旧 Bot 设置，故意触发加载错误时能够恢复旧版。Antigravity 验证了插件加载。实际会话依赖已登录的官方 `agy`。
+
+### 在内网安装或升级
+
+在已启用插件的 Linux x86_64 守护进程主机上，用运行 Paseo 的账户执行。需要 Paseo CLI、Node.js 24、Python 3 和 Bash。把增量包和同一次发布的 `SHA256SUMS` 放在同一个长期保留目录。
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS &&
+tar -xzf paseo-plugins-2026.12.25-offline.1.tar.gz &&
+(cd paseo-plugins-delta-20261225 && bash install.sh)
+```
+
+可用 `bash install.sh <插件 ID>` 只处理一个插件。脚本支持 12 月 7 日修订版及 12 月 13 日增量版的目录安装，并在原路径升级、保留现有配置。旧版本备份位于原目录旁的 `.<插件 ID>-paseo-20261225-backup`；加载失败时会恢复旧目录并重载。通过插件市场、Git 或 npm 安装的插件，沿用原来的更新方式。
+
+初次手动导入时，在 **Settings → Plugins → Install from source** 填写 `paseo-plugins-delta-20261225/plugins/<插件 ID>` 在守护进程主机上的绝对路径。每个插件目录直接包含 `paseo-plugin.json`，安装后保留其目录。
+
+包内 `plugins.tsv` 列出版本及固定来源，`licenses/` 列出许可。对应源码作为同一发布页的单独附件。Paseo 主程序的当前稳定版为 0.22.4。[Paseo 官方发布](https://github.com/getpaseo/paseo/releases/tag/v0.22.4)
+
 ## 2026 年 12 月 13 日增量更新
 
 上次完整包收录的 10 个插件中有 2 个升级。已装完整包的主机只需下载本次增量包和校验文件；新主机也可以从增量包单独安装这两个插件。如需全部 10 个插件，先装 12 月 7 日完整包，再运行增量包的安装脚本。[下载增量包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.13-offline.1/paseo-plugins-2026.12.13-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.13-offline.1/SHA256SUMS) · [发布页与对应源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.13-offline.1) · [上次 10 插件完整包](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.2)
