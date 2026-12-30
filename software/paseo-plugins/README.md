@@ -1,5 +1,46 @@
 # Paseo 插件离线安装包
 
+## 2026 年 12 月 29 日完整包
+
+[下载完整包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.29-full.1/paseo-plugins-2026.12.29-full.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.29-full.1/SHA256SUMS) · [发布页与对应源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.29-full.1)
+
+本包一次收录此前离线发布过的插件和本机已安装的插件，共 12 个。版本以 Paseo 插件市场当前审核结果为准。
+
+已在 Linux x86_64、Node.js 24.23.0 上断网验证：Paseo 0.19.1 和 0.23.2 均通过全量安装、旧离线目录升级和故障回滚。升级保留了原 Bot 配置。Workboard 0.5.0 的看板读取在 Paseo 0.19.1 和 0.22.4 上通过，在 0.23.2 上显示运行但请求报连接断开。使用 Workboard 时可使用已验证的 Paseo 版本。
+
+### 内网安装或升级
+
+使用已安装 Paseo 0.19.1 或更新版本、Node.js 24 的 Linux x86_64 主机，并在 Paseo 的 **Settings → Plugins** 启用插件。用运行守护进程的账户执行。安装脚本需要 Bash、Python 3 和目标主机的 `paseo` CLI。将完整包和本次发布的 `SHA256SUMS` 放入同一长期保留目录。
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS &&
+tar -xzf paseo-plugins-2026.12.29-full.1.tar.gz &&
+(cd paseo-plugins-full-20261229 && bash install.sh)
+```
+
+完整包可在空白插件环境一次安装全部 12 个。按目录安装过旧版离线包时，同一脚本会跳过内容已匹配的插件、更新原目录里的旧版并保留设置。升级后备份位于原目录旁的 `.<插件 ID>-paseo-20261229-full-backup`，加载失败时恢复旧目录。市场、Git 或 npm 托管安装请沿用原更新方式。也可用 `bash install.sh <插件 ID>` 单独处理一个插件。
+
+首次手动导入时，在 **Settings → Plugins → Install from source** 填写守护进程主机上的 `paseo-plugins-full-20261229/plugins/<插件 ID>` 绝对路径。每个目录都直接包含 `paseo-plugin.json`。安装完成后保留已注册的目录。
+
+Better Paseo Antigravity 启动实际会话需要已安装并登录的官方 `agy >= 1.5.15`。邮箱与外部应用连接需要目标网络和账号配置。包内 `plugins.tsv` 和 `licenses/` 提供固定来源与许可。对应源码可在同一发布页下载。
+
+### 插件清单
+
+| 插件 ID | 版本 | 许可证 |
+| --- | --- | --- |
+| `agent-observatory` | [2.21.0](https://github.com/zhjiang22/paseo-plugins/tree/962ee46035a7cb5a5b9ad85bede28cacdcb925ad) | MIT |
+| `better-paseo-antigravity` | [0.18.0](https://github.com/robbin/paseo-antigravity/tree/0ac6271cbbafd6667e7975554fb9a8294be0ddf1) | Apache-2.0 |
+| `host-monitor` | [7952b36](https://github.com/a31521424/paseo-kit/tree/7952b362ff93fb2af53bb346529b5ad1d432b724/plugins/host-monitor) | Apache-2.0 |
+| `mermaid` | [0.6.0](https://www.npmjs.com/package/paseo-plugin-mermaid/v/0.6.0) | MIT |
+| `paseo-cafe` | [1.1.1](https://www.npmjs.com/package/paseo-cafe/v/1.1.1) | Apache-2.0 |
+| `paseo-canvas` | [0.3.1](https://www.npmjs.com/package/paseo-canvas/v/0.3.1) | MIT |
+| `paseo-doc-viewer` | [0.8.1](https://github.com/nkwib/paseo-doc-viewer/tree/ef535f7ec6d5ec4921eb85706462223cf5ffb36e) | MIT |
+| `paseo-workboard` | [0.5.0](https://www.npmjs.com/package/paseo-workboard/v/0.5.0) | MIT |
+| `personal-assistants` | [0.11.3](https://github.com/zwmmm/paseo-bots-plugin/tree/12a0e261aa627f320c37e976f744ae398654bde8) | MIT |
+| `progress` | [1.24.1](https://www.npmjs.com/package/@stevecastaneda/paseo-progress/v/1.24.1) | MIT |
+| `skills` | [0.4.0](https://www.npmjs.com/package/@gpambrozio/paseo-skills/v/0.4.0) | MIT |
+| `vivid-activity` | [0.12.0](https://github.com/zhjiang22/paseo-plugins/tree/4360de35df2b5386475859b858d7642e7c4b2f1c) | MIT |
+
 ## 2026 年 12 月 29 日增量更新
 
 [下载增量包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.29-offline.1/paseo-plugins-2026.12.29-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.29-offline.1/SHA256SUMS) · [发布页](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.29-offline.1)
