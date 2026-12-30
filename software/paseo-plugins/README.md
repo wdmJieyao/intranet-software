@@ -1,5 +1,34 @@
 # Paseo 插件离线安装包
 
+## 2026 年 12 月 29 日增量更新
+
+[下载增量包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.29-offline.1/paseo-plugins-2026.12.29-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.29-offline.1/SHA256SUMS) · [发布页](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.29-offline.1)
+
+本次增量包收录 Progress 和 Host Monitor 的最新市场版本。已装旧包的主机可以直接运行本次升级脚本。从空白主机装全套时，依次使用完整包、12 月 25 日增量包和本次增量包。[10 插件完整包](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-v0.19.1-offline.2) · [12 月 25 日增量包](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.25-offline.1)
+
+| 插件 | 版本变化 | 主要变化 |
+| --- | --- | --- |
+| Progress | 1.23.0 → **1.24.1** | 预览前需明确选择文件，问答记录会注明由谁填写。进度面板保留完成比例，移除了耗时估算。[上游说明](https://www.npmjs.com/package/@stevecastaneda/paseo-progress/v/1.24.1) |
+| Host Monitor | `14e6ac0` → **`7952b36`** | 监控页面支持切换主机，侧栏可选显示插件 RPC 往返延迟，改进 Windows 网速采样。[上游变更](https://github.com/a31521424/paseo-kit/compare/14e6ac03d78c7430c054894557062426acd3f2e9...7952b362ff93fb2af53bb346529b5ad1d432b724) |
+
+已在 Linux x86_64、Node.js 24.23.0 的断网环境中测试 Paseo 0.19.1 和 0.23.1。两版均通过新装、从旧目录升级和加载失败回滚。功能抽查通过 Host Monitor 延迟和系统统计请求，并核对了 Progress 预览获取的测试文件。
+
+### 内网安装或升级
+
+适用于已启用插件的 Linux x86_64 Paseo 主机。使用守护进程的运行账户执行，需要 Paseo 0.19.1 或更新版本、Node.js 24、Bash 和 Python 3。把压缩包和 `SHA256SUMS` 放在同一目录。
+
+```bash
+sha256sum -c SHA256SUMS &&
+tar -xzf paseo-plugins-2026.12.29-offline.1.tar.gz &&
+(cd paseo-plugins-delta-20261229 && bash install.sh)
+```
+
+可运行 `bash install.sh progress` 或 `bash install.sh host-monitor` 单独处理一个插件。脚本识别 12 月 7 日修订版、12 月 13 日增量版和 12 月 25 日增量版中收录的旧版目录。升级保留原路径、插件 ID 和配置，并在原目录旁保留旧版备份。新版加载失败时恢复旧目录。市场、Git 或 npm 托管安装请使用原来的更新方式。
+
+首次手动导入可在 **Settings → Plugins → Install from source** 填写守护进程主机上的 `paseo-plugins-delta-20261229/plugins/<插件 ID>` 绝对路径。每个插件目录直接包含 `paseo-plugin.json`。安装后保留所注册的目录。
+
+插件源码和原始许可证随包提供，具体版本和来源见 `plugins.tsv`。Paseo 主程序可从官方发布页获取，当前稳定版为 0.23.1。[官方发布](https://github.com/getpaseo/paseo/releases/tag/v0.23.1)
+
 ## 2026 年 12 月 25 日增量更新
 
 [下载增量包](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.25-offline.1/paseo-plugins-2026.12.25-offline.1.tar.gz) · [SHA-256](https://github.com/wdmJieyao/intranet-software/releases/download/paseo-plugins-2026.12.25-offline.1/SHA256SUMS) · [发布页与对应源码](https://github.com/wdmJieyao/intranet-software/releases/tag/paseo-plugins-2026.12.25-offline.1)
